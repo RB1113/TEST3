@@ -1,0 +1,113 @@
+# Fortnite Last Circle Leaderboard
+# GitHub Script
+
+players = [
+    {
+        "player": "YourName",
+        "team": "Elite Soldiers",
+        "kills": 42,
+        "matches": 6,
+        "wins": 2
+    },
+    {
+        "player": "Alakirbe",
+        "team": "plcz ??",
+        "kills": 30,
+        "matches": 6,
+        "wins": 0
+    },
+    {
+        "player": "AG FLOBBYツツ",
+        "team": "7VEN Arky",
+        "kills": 41,
+        "matches": 4,
+        "wins": 2
+    },
+    {
+        "player": "Lumpy lemons",
+        "team": "BC1ARMY",
+        "kills": 37,
+        "matches": 7,
+        "wins": 0
+    },
+    {
+        "player": "zLeo ツ",
+        "team": "TheBestSupporter",
+        "kills": 5,
+        "matches": 7,
+        "wins": 0
+    },
+    {
+        "player": "thx4 qual div4",
+        "team": "kina x tyeqat",
+        "kills": 21,
+        "matches": 4,
+        "wins": 0
+    },
+    {
+        "player": "Shury4ek lfo",
+        "team": "PDR33ntrkp0nta",
+        "kills": 14,
+        "matches": 6,
+        "wins": 0
+    },
+    {
+        "player": "gotham skenfv!",
+        "team": "23 Flores",
+        "kills": 19,
+        "matches": 4,
+        "wins": 1
+    },
+    {
+        "player": "Sporg.",
+        "team": "iamBob.",
+        "kills": 17,
+        "matches": 6,
+        "wins": 0
+    },
+    {
+        "player": "Clapz 1v!",
+        "team": "kimchibot",
+        "kills": 24,
+        "matches": 6,
+        "wins": 1
+    }
+]
+
+
+# Calculate points
+for p in players:
+    p["points"] = (p["wins"] * 65) + (p["kills"] * 2)
+
+
+# Sort highest -> lowest
+players = sorted(
+    players,
+    key=lambda x: x["points"],
+    reverse=True
+)
+
+
+# Print leaderboard
+print("\n🔥 LAST CIRCLE LEADERBOARD 🔥\n")
+
+print(
+    f"{'Rank':<6}"
+    f"{'Player':<20}"
+    f"{'Kills':<8}"
+    f"{'Matches':<10}"
+    f"{'Wins':<8}"
+    f"{'Points'}"
+)
+
+print("-" * 65)
+
+for rank, p in enumerate(players, start=1):
+    print(
+        f"{rank:<6}"
+        f"{p['player']:<20}"
+        f"{p['kills']:<8}"
+        f"{p['matches']:<10}"
+        f"{p['wins']:<8}"
+        f"{p['points']}"
+    )
